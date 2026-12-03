@@ -1,4 +1,4 @@
-"""Télécharge les données OSM (kebabs, ministères, gares) de Paris via Overpass,
+"""Télécharge les données OSM (kebabs, ministères, gares, Seine) de Paris via Overpass,
 avec retries + backoff sur plusieurs serveurs. Usage : python fetch_osm.py"""
 import json
 import sys
@@ -28,15 +28,19 @@ QUERIES = {
       nwr(area.p)["government"="ministry"];
       nwr(area.p)["office"="government"]["name"~"^Minist",i];
     );""",
+    # Gares SNCF (train=yes exclut le métro). Les noms OSM varient : « Gare de Lyon », « Paris Austerlitz »…
     "gares_osm.json": AREA + """(
-      nwr(area.p)["railway"="station"]["train"="yes"]["name"~"^Gare (du Nord|de l'Est|de Lyon|d'Austerlitz|Montparnasse|Saint-Lazare|de Bercy)",i];
-      nwr(area.p)["railway"="station"]["name"~"^Paris[- ](Nord|Est|Gare de Lyon|Austerlitz|Montparnasse|Saint-Lazare|Bercy)",i];
+      nwr(area.p)["railway"="station"]["train"="yes"]["name"~"Gare du Nord|Gare de l'Est|Saint-Lazare|Montparnasse|Gare de Lyon|Austerlitz|Bercy",i];
     );""",
+    # Tracé de la Seine (lignes) : il faut la géométrie complète, pas seulement le centre
+    "seine_osm.json": (AREA + """(
+      way(area.p)["waterway"="river"]["name"="La Seine"];
+    );""", "out geom tags;"),
 }
 
 
-def fetch(query: str) -> dict:
-    q = f"[out:json][timeout:120];{query}out center tags;"
+def fetch(query: str, out: str = "out center tags;") -> dict:
+    q = f"[out:json][timeout:120];{query}{out}"
     wait = 5
     for attempt in range(8):
         for ep in ENDPOINTS:
@@ -56,10 +60,10 @@ def fetch(query: str) -> dict:
 if __name__ == "__main__":
     for fname, query in QUERIES.items():
         out = DATA / fname
-        if out.exists() and out.read_text().lstrip().startswith("{"):
+        if out.exists() and out.read_text(encoding="utf-8").lstrip().startswith("{") and json.loads(out.read_text(encoding="utf-8"))["elements"]:
             print(fname, "déjà présent")
             continue
         out.unlink(missing_ok=True)
-        d = fetch(query)
-        out.write_text(json.dumps(d, ensure_ascii=False))
+        d = fetch(*query) if isinstance(query, tuple) else fetch(query)
+        out.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
         print(fname, len(d["elements"]), "éléments")

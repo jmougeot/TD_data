@@ -6,9 +6,44 @@
   "kebabs 7e": 1,
   "noms géographiques": "38%",
   "noms turcs": 74,
-  "gares 5 min": 30,
-  "gares 15 min": 167,
+  "gares 5 min": 25,
+  "gares 15 min": 163,
   "ouest 7-8-16 kebabs": 12,
   "ouest part kebabs": "3%",
-  "ouest part surface": "23%"
+  "ouest part surface": "23%",
+  "ouest part population": "11%",
+  "gares 15 min part habitants": "25%",
+  "gares 15 min kebabs/10k hab dans vs hors zone": "x2.3",
+  "65 ans+ carreaux avec / sans kebab": "16% / 18%",
+  "kebabs/10k hab par quintile de niveau de vie (Q1→Q5)": [
+    1.3,
+    2.2,
+    2.6,
+    1.6,
+    1.0
+  ],
+  "kebabs/10k hab par quintile de logements sociaux (Q1→Q5)": [
+    1.7,
+    1.5,
+    2.8,
+    1.9,
+    0.9
+  ],
+  "kebabs/10k hab par quintile de densité (Q1→Q5)": [
+    2.0,
+    1.8,
+    1.5,
+    1.8,
+    1.5
+  ],
+  "kebabs/10k hab par quintile de pauvreté (Q1→Q5)": [
+    1.1,
+    1.4,
+    2.3,
+    2.0,
+    1.8
+  ],
+  "modèle : kebabs en moins par km de gare": "42%",
+  "ministères": 32,
+  "ministères dans le 7e": 17
 }

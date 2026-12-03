@@ -10,7 +10,7 @@ puis on les croise avec les arrondissements, les grandes gares et les données c
 (population, âge, logements sociaux, pauvreté).
 
 - 268 kebabs rive droite contre 105 rive gauche, un seul dans le 7e
-- 167 kebabs (45 %) à moins de 1,2 km, soit environ 15 minutes à pied, d'une grande gare parisienne
+- 163 kebabs (44 %) à moins de 1,2 km, soit environ 15 minutes à pied, d’une grande gare parisienne, alors que cette zone ne compte que 25 % des habitants
 - le croissant ouest (7e, 8e, 16e) couvre 23 % de la surface de Paris mais n'a que 3 % des kebabs
 
 ![Kebabs de Paris](kebabs/figures/02_carte_points.png)
@@ -32,7 +32,7 @@ Carte des 155 000 points de charge pour véhicules électriques recensés dans l
 ```bash
 python3.13 -m venv .venv && source .venv/bin/activate
 pip install geopandas contextily matplotlib pyarrow requests nbformat nbconvert ipykernel \
-            cartiflette "attrs<24" "duckdb>=1.5,<2"   # cartiflette 0.4 plante avec duckdb 2.x
+            statsmodels cartiflette "attrs<24" "duckdb>=1.5,<2"   # cartiflette 0.4 plante avec duckdb 2.x
 
 cd bornes
 python fetch_data.py       # télécharge la base IRVE (~120 Mo) et les contours
