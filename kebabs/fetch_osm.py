@@ -1,4 +1,4 @@
-"""Télécharge les données OSM (kebabs, ministères, gares, Seine) de Paris via Overpass,
+"""Télécharge les données OSM (kebabs, gares, Seine) de Paris via Overpass,
 avec retries + backoff sur plusieurs serveurs. Usage : python fetch_osm.py"""
 import json
 import sys
@@ -23,10 +23,6 @@ QUERIES = {
     "kebabs_osm.json": AREA + """(
       nwr(area.p)["cuisine"~"kebab",i];
       nwr(area.p)["amenity"~"fast_food|restaurant"]["name"~"kebab|kebap|grec|d[öo]ner|d[üu]r[üu]m",i];
-    );""",
-    "ministeres_osm.json": AREA + """(
-      nwr(area.p)["government"="ministry"];
-      nwr(area.p)["office"="government"]["name"~"^Minist",i];
     );""",
     # Gares SNCF (train=yes exclut le métro). Les noms OSM varient : « Gare de Lyon », « Paris Austerlitz »…
     "gares_osm.json": AREA + """(

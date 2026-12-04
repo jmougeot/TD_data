@@ -43,7 +43,7 @@
     2.0,
     1.8
   ],
-  "modèle : kebabs en moins par km de gare": "42%",
-  "ministères": 32,
-  "ministères dans le 7e": 17
+  "régression : R²": 0.091,
+  "régression : kebabs/km² par km de gare en plus": -2.7,
+  "régression : kebabs/km² par 5 ans d'âge moyen en plus": -1.9
 }

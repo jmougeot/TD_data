@@ -32,7 +32,7 @@ Carte des 155 000 points de charge pour véhicules électriques recensés dans l
 ```bash
 python3.13 -m venv .venv && source .venv/bin/activate
 pip install geopandas contextily matplotlib pyarrow requests nbformat nbconvert ipykernel \
-            statsmodels cartiflette "attrs<24" "duckdb>=1.5,<2"   # cartiflette 0.4 plante avec duckdb 2.x
+            statsmodels scipy py7zr cartiflette "attrs<24" "duckdb>=1.5,<2"   # cartiflette 0.4 plante avec duckdb 2.x
 
 cd bornes
 python fetch_data.py       # télécharge la base IRVE (~120 Mo) et les contours
@@ -42,3 +42,12 @@ jupyter nbconvert --to notebook --execute --inplace bornes_france.ipynb
 
 Même principe pour `kebabs/` (`fetch_osm.py` puis `build_notebook.py`). Les figures sont exportées dans
 `figures/` de chaque dossier.
+
+`kebabs/rendu/` contient la version rendue du notebook kebabs : `kebabs_paris.ipynb` fonctionne seul (il télécharge
+les données manquantes dans `data/`, sources et liens en tête du notebook) et ne garde que les résultats de la
+présentation.
+
+```bash
+cd kebabs/rendu
+jupyter nbconvert --to notebook --execute --inplace kebabs_paris.ipynb
+```
